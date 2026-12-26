@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StockMate - Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <script src="js/data.js"></script>
+    <script>showSidebar("profile");</script>
+
+    <div class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your account information.</p>
+            </div>
+        </div>
+
+        <div class="profile-box">
+
+            <div class="profile-icon">👤</div>
+
+            <h2>Store Administrator</h2>
+            <p style="color:#82918a; margin:10px 0 25px;">
+                Account Information
+            </p>
+
+            <label>Full Name</label>
+            <input type="text" id="profileName"
+                   placeholder="Enter your name">
+
+            <label>Role</label>
+            <input type="text" value="Store Admin" readonly>
+
+            <button onclick="saveProfile()">Save Profile</button>
+
+            <p id="profileMessage"
+               style="color:#21865c; margin-top:15px;"></p>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+let nameInput = document.getElementById("profileName");
+
+nameInput.value = localStorage.getItem("userName") || "Admin";
+
+function saveProfile() {
+
+    let name = nameInput.value.trim();
+
+    if (!name) {
+        alert("Please enter your name.");
+        return;
+    }
+
+    localStorage.setItem("userName", name);
+
+    document.getElementById("profileMessage").innerText =
+        "Profile updated successfully!";
+}
+</script>
+
+</body>
+</html>

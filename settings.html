@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StockMate - Settings</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <script src="js/data.js"></script>
+    <script>showSidebar("settings");</script>
+
+    <div class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your store settings.</p>
+            </div>
+        </div>
+
+        <!-- General Settings -->
+        <div class="profile-box">
+            <h2>⚙ General Settings</h2>
+            <br>
+
+            <label>Store Name</label>
+            <input type="text" id="storeName" placeholder="Enter store name">
+
+            <label>Owner Name</label>
+            <input type="text" id="ownerName" placeholder="Enter owner name">
+
+            <label>Mobile Number</label>
+            <input type="text" id="storeMobile" placeholder="Enter mobile number">
+
+            <label>Email Address</label>
+            <input type="email" id="storeEmail" placeholder="Enter email">
+
+            <label>Store Address</label>
+            <textarea id="storeAddress" placeholder="Enter store address"></textarea>
+        </div>
+
+        <br>
+
+        <!-- Billing Settings -->
+        <div class="profile-box">
+            <h2>🧾 Billing Settings</h2>
+            <br>
+
+            <label>GSTIN Number</label>
+            <input type="text" id="gstin" placeholder="Enter GSTIN">
+
+            <label>Default GST Rate (%)</label>
+            <input type="number" id="defaultGST" min="0" max="100">
+
+            <label>Invoice Prefix</label>
+            <input type="text" id="invoicePrefix" placeholder="INV">
+        </div>
+
+        <br>
+
+        <!-- Stock Alerts -->
+        <div class="profile-box">
+            <h2>📦 Stock Alert Settings</h2>
+            <br>
+
+            <label>Minimum Stock Quantity</label>
+            <input type="number" id="stockLimit" min="0">
+
+            <p style="color:#82918a; margin-top:10px;">
+                Products at or below this quantity will be shown as low stock.
+            </p>
+        </div>
+
+        <br>
+
+        <!-- Save Settings -->
+        <div class="profile-box">
+            <button onclick="saveSettings()">Save All Settings</button>
+
+            <p id="settingMessage"
+               style="color:#21865c; margin-top:15px;"></p>
+        </div>
+
+        <br>
+
+        <!-- Data Management -->
+        <div class="profile-box">
+            <h2>💾 Data Management</h2>
+
+            <p style="color:#82918a; margin:15px 0;">
+                Download your store products and invoices as a backup.
+            </p>
+
+            <button onclick="exportData()">Download Backup</button>
+
+            <br><br>
+
+            <button class="delete-btn" onclick="resetData()">
+                Reset Sample Data
+            </button>
+        </div>
+
+        <br>
+
+        <!-- Account Settings -->
+        <div class="profile-box">
+            <h2>👤 Account Settings</h2>
+            <br>
+
+            <label>Username</label>
+            <input type="text" id="accountUsername" placeholder="Enter username">
+
+            <label>New Password</label>
+            <input type="password" id="accountPassword"
+                   placeholder="Enter new password">
+
+            <button onclick="saveAccount()">Save Account</button>
+
+            <p id="accountMessage"
+               style="color:#21865c; margin-top:15px;"></p>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/settings.js"></script>
+
+</body>
+</html>
